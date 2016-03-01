@@ -24,7 +24,7 @@ Response:
 ```
 [
   {
-    "layerId" : "${layer_id_1},
+    "layer_id" : "${layer_id_1},
     "annotations" : [
       ...
     ]
