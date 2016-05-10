@@ -28,7 +28,8 @@ POST ${prefix}/annotations
         "@type": "oa:FragmentSelector",
         "value": "xywh=206,231,61,280"
       }
-    }
+    },
+    "partOf": "http://annotations.its.yale.edu/iiif/book1/annotation/${hash}"
   }
 }
 ```
