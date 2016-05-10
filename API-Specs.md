@@ -85,6 +85,12 @@ NEW
 ]
 ```
 
+## Get all layers for the user/project (?)
+Request:
+```
+GET ${prefix}/layers
+```
+
 # Update
 
 ## Update an annotation
@@ -113,12 +119,4 @@ PUT ${prefix}/annotations?layer_id="http://annotations.its.yale.edu/iiif/book1/l
 Request:
 ```
 DELETE ${prefix}/annotations/${hash}  # The whole URL is the ID of the annotation.
-```
-
-# Retrieve layers
-
-## /layers
-Request:
-```
-GET ${prefix}/layers
 ```
