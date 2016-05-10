@@ -1,19 +1,41 @@
-# Overview
+# Server
 
-URL prefix: `http://ten-thousand-rooms.herokuapp.com`
+URL prefix: `http://annotations.its.yale.edu`
 
-# Annotations
+# Create
 
-## Create
+## Create an annotation
 
 Request:
 ```
 POST ${prefix}/annotations
 
-# Payload(JSON): an `oaAnnotation` object
+# Payload(JSON): 
+{
+  "layer_id": "http://annotations.its.yale.edu/iiif/book1/layer/transcription",
+  "annotation": {
+    "@type": "oa:Annotation",
+    "motivation": "oa:commenting",
+    "resource": {
+      "@type": "dctypes:Text",
+      "format": "text/html",
+      "chars": "<p>Test</p>",
+    },
+    "on": {
+      "@type": "oa:SpecificResource",
+      "source": "http://manifests.its.yale.edu/iiif/book1/canvas/p1",
+      "selector": {
+        "@type": "oa:FragmentSelector",
+        "value": "xywh=206,231,61,280"
+      }
+    }
+  }
+}
 ```
 
-## Read
+# Retrieve annotations
+
+## /getAnnotations
 
 Request:
 ```
@@ -63,7 +85,9 @@ NEW
 ]
 ```
 
-## Update
+# Update annotation
+
+## /annotation
 
 Request:
 ```
@@ -72,16 +96,18 @@ PUT ${prefix}/annotations
 # Payload(JSON): an `oaAnnotation` object
 ```
 
-## Delete
+# Delete annotation
+
+## /annotations
 
 Request:
 ```
 DELETE ${prefix}/annotations/${hash}  # The whole URL is the ID of the annotation.
 ```
 
-# Layers
+# Retrieve layers
 
-## Read
+## /layers
 Request:
 ```
 GET ${prefix}/layers
