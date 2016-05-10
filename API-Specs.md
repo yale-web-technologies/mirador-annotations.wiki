@@ -33,9 +33,9 @@ POST ${prefix}/annotations
 }
 ```
 
-# Retrieve annotations
+# Read
 
-## /getAnnotations
+## Get all annotations for a canvas
 
 Request:
 ```
@@ -85,20 +85,30 @@ NEW
 ]
 ```
 
-# Update annotation
+# Update
 
-## /annotation
+## Update an annotation
 
 Request:
+
 ```
 PUT ${prefix}/annotations
 
 # Payload(JSON): an `oaAnnotation` object
 ```
 
-# Delete annotation
+## Update an annotation with layer
 
-## /annotations
+Request:
+```
+PUT ${prefix}/annotations?layer_id="http://annotations.its.yale.edu/iiif/book1/layers/transcription"
+
+# Payload(JSON): an `oaAnnotation` object
+```
+
+# Delete
+
+## Delete an annotation
 
 Request:
 ```
