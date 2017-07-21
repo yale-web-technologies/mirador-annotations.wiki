@@ -1,1 +1,14 @@
-`
+required list and layer
+	- talk about how the create and update methods are affected by this
+	- talk about how the main retrieve is really getAnnosViaList, to get all annos for a canvas, with layer added for each anno.
+	- the parent-nature nature of the layer-list-annotation needed to include mapping files in order to allow re-sequencing
+	- talk about the Rails-enforcement on how these look
+	- talk about how the list is comprised of the host-url, the layer, and the canvas, and therefore functions as a way to filter annotations
+	- talk about how the layer is more general
+	- talk about how when an annotation is created, this functionality is filled by:
+		-  constructing the list-id it should belong to (the canvas is part of the annotation, or determined by get-original-canvas if it is anno-on-anno, and the layer is 			passed in from Mirador along with the annotation) 
+		- searching for this list
+		- creating it if it does not exist
+		- adding a map record to it via list_annotations_maps
+		- talk about how this is just built-in and behind the scene; all this can be ignored
+		- talk about how if the layer is changed, a lot of adjustment must happen
