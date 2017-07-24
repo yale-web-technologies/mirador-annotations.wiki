@@ -9,4 +9,6 @@ The resequence method is **annotation_lists_controller#resequence_list**.
      * re-setting the list_annotations_maps file using the passed-in array of annotations to re-write the records in the order received  
      * responds with the list_id  
 
+***
+
 Note: this method could be made more robust by including validation logic to ensure that the number of annotations received matches the number of annotatrions retrieved for the list, and checking the annotation_id's received versus the annotation_id's fetched before deleting.
