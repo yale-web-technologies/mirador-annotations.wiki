@@ -5,7 +5,7 @@ From the IIIF Presentation ion API: http://iiif.io/api/presentation/2.1/#technic
 ---
 
 @id
-The URI that identifies the resource. It is recommended that an HTTP URI be used for all resources...
+The URI that identifies the resource. It is recommended that an HTTP URI be used for all resources...  
 "An annotation should have exactly one id, must not have more than one, and the annotation’s representation should be published at that URI."
 
 ---
@@ -23,7 +23,7 @@ The prefixes for these three models are::
 - lists
 - layers
 
-Annotations:
+**Annotations**:
 The unique identifiers for annotations will generally be generated guid's.  
 
 The Life of the Buddha project is currently a special case where the unique identifer is an underscore-separated concatenation of these project specific characteristics:
@@ -35,7 +35,7 @@ The Life of the Buddha project is currently a special case where the unique iden
 
 (example: http://localhost:5000/annotations/Panel_A_Chapter_2_Scene_1_23_English_Sun_Of_Faith)
 
-Annotation Lists:
+**Annotation Lists**:
 The unique identifiers for annotation lists are a special construct: an underscore-separated concatenation of the full @layer_id and the full canvas_id:
 {scheme}://{host}/lists/{@list_id}_{canvas_id}
 
@@ -43,6 +43,6 @@ The unique identifiers for annotation lists are a special construct: an undersco
 
 Note that the @layer_id and canvas_id are each full url's on their own; this does makes for a rather unwieldy identifier, but the benefit is that the @id basically becomes a simple declaration that any annotations belonging to this list are associated with the layer and canvas constituents of the@id.
 
-Layer_Lists_Maps:
+**Annotation Layers**:
 {scheme}://{host}/layers/uniqueIdentifier
 (example: http://localhost:5000/layers/English, or http://localhost:5000/layers/12345)
