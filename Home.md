@@ -8,7 +8,7 @@ IIIF Presentation API (<http://iiif.io/api/presentation/2.1/>).
 The Mirador viewer/annotation tool makes use of the IIIF Image API (<http://iiif.io/api/image/2.1/>)  
 <http://projectmirador.org/> is the website for the IIF compliant Mirador viewer and annotation tool.  
 
-=====================
+---
 
 **Purpose and Background**:
 The Mirador Annotation-Server was designed to be a simple IIIF Annotations server which can be used stand-alone to store, retrieve, update and delete annotations. But it also functions more fully as the complementary annotation server to Yale's extension of the Mirador viewer/annotation tool.
@@ -20,7 +20,6 @@ For the sake of fullness, a manifest will actually contain at least one sequence
 Both the annotations and the images themselves are treated as "resources" within a canvas.  While it is allowable to present a manifest with all its canvases and annotations inline, it would be impractical to store the data of the image files themselves inline.  An image resource will contain metadata and other information about an image (or images) referred to in an image resource, including the actual pointers to an image server which can render and return the requested image. So another key piece of the IIIF environment is a IIIF-compliant image server.  
 
 Since the AnnoServer is strictly a IIIF Annotation server, it is agnostic about manifests, images and canvases, with the single exception of needing to know the id of the canvas(es) to which an annotation belongs. At one point, the storage of a manifest id with each annotation was considered, then rejected, since it was not strictly necessary and potentially problematic, since a canvas (or image file) might be included in several unrelated manifests. 
- 
 ---
 
 **Mirador, the AnnoServer and the Faculty Projects**  
@@ -39,6 +38,7 @@ The point here is that Mirador is designed to be manifest and canvas-aware upon 
 Another configuration step in Mirador is the specification of an annotation endpoint, so that the user can interact with the annotations. In our case this is set to the AnnoServer.  
 
 Our locally extended version has been modified to get some of this initial context from external sources, which is now the the third leg of this overall project: 
+
 ---
 **Drupal and the Project Management/Administrative Layer**
 Drupal was used in this project to create an application to provide the ability for users to create, administer and manage projects. The project, which corresponds to, and actually creates a IIIF manifest,  provides a container for project administrators to create a project with name and description, etc. along with an initlal list of layers (discussed below).  It also provides the project admin the ability to upload images,  handle user administration etc. It also manages a SOLR index to provide SOLR searching for the annotations within a given project.  It also provide other features, such as a user forum, etc.
