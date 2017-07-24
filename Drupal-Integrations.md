@@ -1,4 +1,4 @@
-**Drupal Integrations**  
+**DrupalIntegrations**  
 
 The AnnoServer interacts with the Drupal Project Manager as follows:  
 
@@ -18,7 +18,7 @@ The AnnoServer interacts with the Drupal Project Manager as follows:
               * create a csv file  
               * download the csv file to an Amazon AWS S3 bucket:  
               * the S3 bucket connectino information is stored in the environment configuration variables:  
-			- S3_Bucket
-			- S3_Bucket_Folder
-			- S3_Key
-			- S3_Secret
+            - S3_Bucket
+            - S3_Bucket_Folder
+            - S3_Key
+            - S3_Secret
