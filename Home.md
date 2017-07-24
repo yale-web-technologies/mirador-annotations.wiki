@@ -10,7 +10,7 @@ IIIF Presentation API (<http://iiif.io/api/presentation/2.1/>). The Mirador view
 
 =====================
 
-Purpose and Background:
+**Purpose and Background**:
 The Mirador Annotation-Server was designed to be a simple IIIF Annotations server which can be used stand-alone to store, retrieve, update and delete annotations. But it also functions more fully as the complementary annotation server to Yale's extension of the Mirador viewer/annotation tool.
 
 The AnnoServer provides just a piece of a full IIIF context.  A full IIIF environment will include manifests to hold organized information about images or pages, which are represented as canvases, which typically store references to images (these could be pages within a book, sections of a manuscript or murals, a painting etc.), as well as the annotations which are created to enrich/extend the meaning and value of the images. The purpose of this server is to provide storage and management of these annotations.
