@@ -1,7 +1,6 @@
 Home
 
-API Specs:   
-References:  
+API Spec References:  
 <http://iiif.io>: the website for the IIIF project. It provides background (<http://iiif.io/about/>) and links to the API's.    
 
 The central API around which this server is built is the
