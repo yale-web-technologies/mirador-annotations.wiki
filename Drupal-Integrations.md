@@ -29,6 +29,6 @@ The AnnoServer interacts with the Drupal Project Manager as follows:
 
 * From the Drupal Project Manager to theAnnoServer to the:  
     * Set all the layers entered by the Drupal Project Manager user for a given group (called "project' in the Drupal Project Manager)  
-        * method **annotation_layers_controller#setCurrentLayers** is called  
+        * calls method **annotation_layers_controller#setCurrentLayers**  
             * this method creates new layers as needed and populates the GroupLayer model to associate layers with groups  
             * in the **annotation_layers_controller#index** method, "group" is an optional parameter so that Mirador can ask for all layers for a specific project/group
