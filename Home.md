@@ -21,7 +21,7 @@ Both the annotations and the images themselves are treated as "resources" within
 
 Since the AnnoServer is strictly a IIIF Annotation server, it is agnostic about manifests, images and canvases, with the single exception of needing to know the id of the canvas(es) to which an annotation belongs. At one point, the storage of a manifest id with each annotation was considered, then rejected, since it was not strictly necessary and potentially problematic, since a canvas (or image file) might be included in several unrelated manifests. 
  
---
+---
 
 **Mirador, the AnnoServer and the Faculty Projects**
 The rest of the IIIF context for the AnnoServer is provided by an extended version of the Mirador application (http://projectmirador.org/), which is a community based open source project to provide a rich IIIF-compliant image viewer and annotation tool.  This annotation server and the highly extended version of Mirador (also developed at Yale, but within the Mirador community and properly managed within the open source project) form the initial two components which comprise the project developed by Yale's CCT/Web Technology group to satisfy two faculty grant funded projects to allow annotation on Asian manuscripts and other source material.
@@ -39,7 +39,7 @@ The point here is that Mirador is designed to be manifest and canvas-aware upon 
 Another configuration step in Mirador is the specification of an annotation endpoint, so that the user can interact with the annotations. In our case this is set to the AnnoServer.  
 
 Our locally extended version has been modified to get some of this initial context from external sources, which is now the the third leg of this overall project: 
---
+---
 **Drupal and the Project Management/Administrative Layer**
 Drupal was used in this project to create an application to provide the ability for users to create, administer and manage projects. The project, which corresponds to, and actually creates a IIIF manifest,  provides a container for project administrators to create a project with name and description, etc. along with an initlal list of layers (discussed below).  It also provides the project admin the ability to upload images,  handle user administration etc. It also manages a SOLR index to provide SOLR searching for the annotations within a given project.  It also provide other features, such as a user forum, etc.
 
@@ -48,14 +48,13 @@ This app is now the default entry point for users to select a project, potential
 From Mirador's perspective, this replaces the stock functionality of starting with a list of manifests in a configuration file, and a user selected canvas, and in fact adds to it the ability to initialize around one annotation.
 
 From the AnnoServer's perspective, this is the source of layers, and also the target for the annotation feeds which are used to populate the SOLR index.
--- 
+---
 The core functionality:
 The IIIF API is central to these functions, ensuring that:
 - Create:  		when an annotation is received for storage, it ensures that the annotation is a a JSON-format which complies with the specifications.
 - Retrieve:	when an annotation is requested from the server, it responds by fetching the annotation and rendering and returning a IIIF-compliant representation.
 - Update:		again, the update method expects to receive a valid IIIF annotation, and will update and store it, as well as returning the updated IIIF-compliant representation.  
---
-
+---
 The concept of using layers and lists to fulfill some of the requirements:
 This allows for annotations to be assigned to both a canvas and a project-specific layer, which can be used, for example to say that an annotation belongs to the 
 "transcript" layer, or "translation" or "commentary" or any other qualities that provide for a useful grouping to generate an annotation window in Mirador.
