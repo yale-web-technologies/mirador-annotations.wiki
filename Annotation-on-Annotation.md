@@ -3,6 +3,4 @@ Annotation-on-annotation: This features allows a user to create an annotation wh
 Ultimately there must be the "first" or head annotation which is associated with a canvas.
 
 - this in effect creates a linked list, and necessitates a recursive search for the head of the list (the first one which actually points to a canvas, which any anno must ultimately do)
-- this recursive search must be used:
-    - at creation, to determine the canvas in order to construct the required-list id
-    - at getAnnosViaCanvas; forget 
+- this recursive search must be used at creation, to determine the canvas in order to construct the required-list id
