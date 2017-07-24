@@ -9,6 +9,15 @@
     * create it if it does not exist  
     * add a mappping record to it via list_annotations_maps  
 
+* when an list of annotations on a canvas is requested via getAnnotationsForCanvasViaList:  
+    * read in the canvas_id parameter  
+    * fetch all the annotation_lists for this canvas  
+    * iterate through each list
+        * iterate through each annotation in list  
+            * read the annotation fetch its primary layer  
+            * add annotation and layer to response structure  
+    * send response
+
 ---
 
 Note: this functionality is built-in and happens behind the scenes; requires no configuration and can be ignored by the user  
