@@ -7,5 +7,5 @@
 		-  constructing the list-id it should belong to (the canvas is part of the annotation, or determined by get-original-canvas if it is anno-on-anno, and the layer is passed in from Mirador along with the annotation)   
 		- searching for this list  
 		- creating it if it does not exist  
-		- adding a map record to it via list_annotations_maps  
-		- this is built-in and happends behind the scene; all this can be ignored by the user  
+		- adding a mappping record to it via list_annotations_maps  
+		- built-in and happens behind the scene; requires no configuration and can be ignored by the user  
