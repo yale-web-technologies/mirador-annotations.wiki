@@ -1,8 +1,8 @@
-**Backups **
+**Backups**
 
 Backups are currently handled via heroku's default postgres backup procedure.  There is an automated procedure to create backups each day of the week.  
 
-===
+***
 
 When milestone backups are needed, we can do a manual backup from the heroku pg: command line:
      * heroku pg:backups capture
