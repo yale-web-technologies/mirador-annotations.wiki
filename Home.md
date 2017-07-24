@@ -29,10 +29,10 @@ The rest of the IIIF context for the AnnoServer is provided by an extended versi
 The user requirements for these two faculty projects led to a number of functional requirements which in turn led to coordinated and complementary development efforts across both the AnnoServer and the Mirador development work. These will be discussed below.
 
 Briefly, the default context flow in Mirador is:  
-	- it knows about the manifests, and therefore the canvases it is dealing with.  Out of the box, an initial configuration for a stock deployment includes the population of a configuration file which tells Mirador, upon opening, which manifests to display, along with a list of thumbails showing the canvasses within each manifest.  
-	- the user then selects one of the canvases, and the initial viewer window displays the primary image for that canvas.  
-	- the rendering of both the thumbnail list and the full selected image in the viewer window are accomplished using the IIIF Image API (http://iiif.io/api/image/2.1/)  
-	- the user then can list, edit, delete and add to the annotations which are associated with that canvas (depending on permissions of course)
+	* it knows about the manifests, and therefore the canvases it is dealing with.  Out of the box, an initial configuration for a stock deployment includes the population of a configuration file which tells Mirador, upon opening, which manifests to display, along with a list of thumbails showing the canvasses within each manifest.  
+	* the user then selects one of the canvases, and the initial viewer window displays the primary image for that canvas.  
+	* the rendering of both the thumbnail list and the full selected image in the viewer window are accomplished using the IIIF Image API (http://iiif.io/api/image/2.1/)  
+	* the user then can list, edit, delete and add to the annotations which are associated with that canvas (depending on permissions of course)
 
 The point here is that Mirador is designed to be manifest and canvas-aware upon opening, and any annotation activity is performed within this context.
 
