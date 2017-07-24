@@ -23,7 +23,7 @@ Since the AnnoServer is strictly a IIIF Annotation server, it is agnostic about 
  
 ---
 
-**Mirador, the AnnoServer and the Faculty Projects**
+**Mirador, the AnnoServer and the Faculty Projects**  
 The rest of the IIIF context for the AnnoServer is provided by an extended version of the Mirador application (http://projectmirador.org/), which is a community based open source project to provide a rich IIIF-compliant image viewer and annotation tool.  This annotation server and the highly extended version of Mirador (also developed at Yale, but within the Mirador community and properly managed within the open source project) form the initial two components which comprise the project developed by Yale's CCT/Web Technology group to satisfy two faculty grant funded projects to allow annotation on Asian manuscripts and other source material.
 
 The user requirements for these two faculty projects led to a number of functional requirements which in turn led to coordinated and complementary development efforts across both the AnnoServer and the Mirador development work. These will be discussed below.
