@@ -55,5 +55,5 @@ The IIIF API is central to these functions, ensuring that:
 The concept of using layers and lists to fulfill some of the requirements:
 This allows for annotations to be assigned to both a canvas and a project-specific layer, which can be used, for example to say that an annotation belongs to the 
 "transcript" layer, or "translation" or "commentary" or any other qualities that provide for a useful grouping to generate an annotation window in Mirador.
-
+---
 See the other wiki pages for information on extra functionality and implementation.
