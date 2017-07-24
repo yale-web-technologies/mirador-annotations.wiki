@@ -4,11 +4,9 @@ The AnnoServer allows for re-sequencing of annotations within a list designating
 
 The resequence method is **annotation_lists_controller#resequence_list**.  
      * reading in a layer_id, canvas_id and an array of annotations  
-     * identlify the annotation_list which holds these annotations based on the layer and canvas id's  
+     * identify the annotation_list which holds these annotations based on the layer and canvas id's  
      * deleting the current annotations for this list by deleting the records in the list_annotations_maps file    
      * re-setting the list_annotations_maps file using the passed-in array of annotations to re-write the records in the order received  
      * responds with the list_id  
-
-***
-
+---
 Note: this method could be made more robust by including validation logic to ensure that the number of annotations received matches the number of annotatrions retrieved for the list, and checking the annotation_id's received versus the annotation_id's fetched before deleting.
