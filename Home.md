@@ -47,7 +47,7 @@ This app is now the default entry point for users to select a project, potential
 
 From Mirador's perspective, this replaces the stock functionality of starting with a list of manifests in a configuration file, and a user selected canvas, and in fact adds to it the ability to initialize around one annotation.
 
-From the AnnoServer's perspective, this is the source of layers, and also the target for the annotation feeds which are used to populate the SOLR index.
+From the AnnoServer's perspective, this is the source of layers, and also the target for the annotation feeds which are used to populate the SOLR index.  
 ---
 The core functionality:
 The IIIF API is central to these functions, ensuring that:
