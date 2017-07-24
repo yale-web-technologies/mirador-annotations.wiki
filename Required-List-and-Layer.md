@@ -1,7 +1,7 @@
 **Required List and Layer**  
 * affects the create and update methods  
 * the main retrieval method is getAnnotationsForCanvasViaLists, which returns all annos for a canvas, with layer added for each anno.  
-* the parent-nature nature of the layer-list-annotation needed to include Rails-defined mapping files in order to allow re-sequencing  
+* the parent-child nature of the layer-list-annotation structure uses Rails-defined mapping files in order to allow re-sequencing  
 * the list is comprised of the host-url, the layer, and the canvas, and therefore functions as a way to filter annotations    
 * when an annotation is created:  
     * construct the list-id it should belong to:  
