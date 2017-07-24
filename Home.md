@@ -19,7 +19,8 @@ For the sake of fullness, a manifest will actually contain at least one sequence
 
 Both the annotations and the images themselves are treated as "resources" within a canvas.  While it is allowable to present a manifest with all its canvases and annotations inline, it would be impractical to store the data of the image files themselves inline.  An image resource will contain metadata and other information about an image (or images) referred to in an image resource, including the actual pointers to an image server which can render and return the requested image. So another key piece of the IIIF environment is a IIIF-compliant image server.  
 
-Since the AnnoServer is strictly a IIIF Annotation server, it is agnostic about manifests, images and canvases, with the single exception of needing to know the id of the canvas(es) to which an annotation belongs. At one point, the storage of a manifest id with each annotation was considered, then rejected, since it was not strictly necessary and potentially problematic, since a canvas (or image file) might be included in several unrelated manifests.  
+Since the AnnoServer is strictly a IIIF Annotation server, it is agnostic about manifests, images and canvases, with the single exception of needing to know the id of the canvas(es) to which an annotation belongs. At one point, the storage of a manifest id with each annotation was considered, then rejected, since it was not strictly necessary and potentially problematic, since a canvas (or image file) might be included in several unrelated manifests. 
+ 
 --
 
 **Mirador, the AnnoServer and the Faculty Projects**
