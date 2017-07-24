@@ -44,7 +44,7 @@ The unique identifiers for annotation lists are a special construct: an undersco
 
 (example:http://localhost:5000/lists/http://localhost:5000/layers/Tibetan_http://manifests.ydc2.yale.edu/LOTB/canvas/panel_01)
 
-Note that the @layer_id and canvas_id are each full url's on their own; this does makes for a rather unwieldy identifier, but the benefit is that the @id basically becomes a simple declaration that any annotations belonging to this list are associated with the layer and canvas constituents of the@id.
+Note that the @layer_id and canvas_id are each full url's on their own; this makes for a rather unwieldy identifier, but the benefit is that the @id basically becomes a simple declaration that any annotations belonging to this list are associated with the layer and canvas constituents of the@id.
 
 ---
 
