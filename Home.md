@@ -1,10 +1,12 @@
 Home
 
-API Specs: 
-References:
-http://iiif.io: the website for the IIIF project. It provides background (http://iiif.io/about/) and links to the API's. The central API around which this server is built is the
-IIIF Presentation API (http://iiif.io/api/presentation/2.1/). The Mirador viewer/annotation tool makes use of the IIIF Image API (http://iiif.io/api/image/2.1/)
-http://projectmirador.org/ is the website for the IIF compliant Mirador viewer and annotation tool.
+API Specs:   
+References:  
+<http://iiif.io>: the website for the IIIF project. It provides background (<http://iiif.io/about/>) and links to the API's.    
+
+The central API around which this server is built is the
+IIIF Presentation API (<http://iiif.io/api/presentation/2.1/>). The Mirador viewer/annotation tool makes use of the IIIF Image API (<http://iiif.io/api/image/2.1/>)  
+<http://projectmirador.org/> is the website for the IIF compliant Mirador viewer and annotation tool.  
 
 =====================
 
@@ -13,7 +15,7 @@ The Mirador Annotation-Server was designed to be a simple IIIF Annotations serve
 
 The AnnoServer provides just a piece of a full IIIF context.  A full IIIF environment will include manifests to hold organized information about images or pages, which are represented as canvases, which typically store references to images (these could be pages within a book, sections of a manuscript or murals, a painting etc.), as well as the annotations which are created to enrich/extend the meaning and value of the images. The purpose of this server is to provide storage and management of these annotations.
 
-For the sake of fullness, a manifest will actually contain at least one sequence, which will in turn contain canvases . This allows for a manifest to be able to present  its constituent canvases in different meaninful orders.  Also, just as manifests represent some meaningful collection of canvases, the highest level in the IIIF hierarchy is a collection. A collection might be used to provide some meaningful way to contain manifests. Theroretically there is no minimum or maximum limit; a manifest might hold only one canvas to represent a painting for example, and this canvas might be annotated to include information or analysis relating to various sections of the painting.
+For the sake of fullness, a manifest will actually contain at least one sequence, which will in turn contain canvases . This allows for a manifest to be able to present  its constituent canvases in different meaningful orders.  Also, just as manifests represent some meaningful collection of canvases, the highest level in the IIIF hierarchy is a collection. A collection might be used to provide some meaningful way to contain manifests. Theroretically there is no minimum or maximum limit; a manifest might hold only one canvas to represent a painting for example, and this canvas might be annotated to include information or analysis relating to various sections of the painting.
 
 Both the annotations and the images themselves are treated as "resources" within a canvas.  While it is allowable to present a manifest with all its canvases and annotations inline, it would be impractical to store the data of the image files themselves inline.  An image resource will contain metadata and other information about an image (or images) referred to in an image resource, including the actual pointers to an image server which can render and return the requested image. So another key piece of the IIIF environment is a IIIF-compliant image server. 
 
@@ -24,11 +26,10 @@ The rest of the IIIF context for the AnnoServer is provided by an extended versi
 
 The user requirements for these two faculty projects led to a number of functional requirements which in turn led to coordinated and complementary development efforts across both the AnnoServer and the Mirador development work. These will be discussed below.
 
-Briefly, the default context flow in Mirador is:
-	- it knows about the manifests, and therefore the canvases it is dealing with.  Out of the box, an initial configuration for a stock deployment includes the population of a configuration file which tells Mirador, upon opening, which manifests to display, along with a list of thumbails showing the canvasses within each manifest.
-	- the user then selects one of the canvases, and the initial viewer window displays the primary image for that canvas.
-	- the rendering of both the thumbnail list and the full selected image in the viewer window are accomplished using the IIIF Image API (http://iiif.io/api/image/2.1/)
-
+Briefly, the default context flow in Mirador is:  
+	- it knows about the manifests, and therefore the canvases it is dealing with.  Out of the box, an initial configuration for a stock deployment includes the population of a configuration file which tells Mirador, upon opening, which manifests to display, along with a list of thumbails showing the canvasses within each manifest.  
+	- the user then selects one of the canvases, and the initial viewer window displays the primary image for that canvas.  
+	- the rendering of both the thumbnail list and the full selected image in the viewer window are accomplished using the IIIF Image API (http://iiif.io/api/image/2.1/)  
 	- the user then can list, edit, delete and add to the annotations which are associated with that canvas (depending on permissions of course)
 
 The point here is that Mirador is designed to be manifest and canvas-aware upon opening, and any annotation activity is performed within this context.
