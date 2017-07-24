@@ -1,4 +1,4 @@
-Required List and Layer  
+**Required List and Layer**  
 	- affects the create and update methods  
 	- the main retrieval method is really getAnnosViaList, to get all annos for a canvas, with layer added for each anno.  
 	- the parent-nature nature of the layer-list-annotation needed to include Rails-defined mapping files in order to allow re-sequencing  
