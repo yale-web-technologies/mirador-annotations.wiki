@@ -1,10 +1,11 @@
 Home
 
 API Spec References:  
-<http://iiif.io>: the website for the IIIF project. It provides background (<http://iiif.io/about/>) and links to the API's.    
+<http://iiif.io>: the website for the IIIF project. It provides background (<http://iiif.io/about/>) and links to the API's.      
 
 The central API around which this server is built is the
-IIIF Presentation API (<http://iiif.io/api/presentation/2.1/>). The Mirador viewer/annotation tool makes use of the IIIF Image API (<http://iiif.io/api/image/2.1/>)  
+IIIF Presentation API (<http://iiif.io/api/presentation/2.1/>).  
+The Mirador viewer/annotation tool makes use of the IIIF Image API (<http://iiif.io/api/image/2.1/>)  
 <http://projectmirador.org/> is the website for the IIF compliant Mirador viewer and annotation tool.  
 
 =====================
@@ -18,8 +19,9 @@ For the sake of fullness, a manifest will actually contain at least one sequence
 
 Both the annotations and the images themselves are treated as "resources" within a canvas.  While it is allowable to present a manifest with all its canvases and annotations inline, it would be impractical to store the data of the image files themselves inline.  An image resource will contain metadata and other information about an image (or images) referred to in an image resource, including the actual pointers to an image server which can render and return the requested image. So another key piece of the IIIF environment is a IIIF-compliant image server. 
 
-Since the AnnoServer is strictly a IIIF Annotation server, it is agnostic about manifests, images and canvases, with the single exception of needing to know the id of the canvas(es) to which an annotation belongs. At one point, the storage of a manifest id with each annotation was considered, then rejected, since it was not strictly necessary and potentially problematic, since a canvas (or image file) might be included in several unrelated manifests.
+Since the AnnoServer is strictly a IIIF Annotation server, it is agnostic about manifests, images and canvases, with the single exception of needing to know the id of the canvas(es) to which an annotation belongs. At one point, the storage of a manifest id with each annotation was considered, then rejected, since it was not strictly necessary and potentially problematic, since a canvas (or image file) might be included in several unrelated manifests.  
 --
+
 **Mirador, the AnnoServer and the Faculty Projects**
 The rest of the IIIF context for the AnnoServer is provided by an extended version of the Mirador application (http://projectmirador.org/), which is a community based open source project to provide a rich IIIF-compliant image viewer and annotation tool.  This annotation server and the highly extended version of Mirador (also developed at Yale, but within the Mirador community and properly managed within the open source project) form the initial two components which comprise the project developed by Yale's CCT/Web Technology group to satisfy two faculty grant funded projects to allow annotation on Asian manuscripts and other source material.
 
@@ -33,7 +35,7 @@ Briefly, the default context flow in Mirador is:
 
 The point here is that Mirador is designed to be manifest and canvas-aware upon opening, and any annotation activity is performed within this context.
 
-Another configuration step in Mirador is the specification of an annotation endpoint, so that the user can interact with the annotations. In our case this is set to the AnnoServer.
+Another configuration step in Mirador is the specification of an annotation endpoint, so that the user can interact with the annotations. In our case this is set to the AnnoServer.  
 
 Our locally extended version has been modified to get some of this initial context from external sources, which is now the the third leg of this overall project: 
 --
@@ -52,6 +54,7 @@ The IIIF API is central to these functions, ensuring that:
 - Retrieve:	when an annotation is requested from the server, it responds by fetching the annotation and rendering and returning a IIIF-compliant representation.
 - Update:		again, the update method expects to receive a valid IIIF annotation, and will update and store it, as well as returning the updated IIIF-compliant representation.  
 --
+
 The concept of using layers and lists to fulfill some of the requirements:
 This allows for annotations to be assigned to both a canvas and a project-specific layer, which can be used, for example to say that an annotation belongs to the 
 "transcript" layer, or "translation" or "commentary" or any other qualities that provide for a useful grouping to generate an annotation window in Mirador.
