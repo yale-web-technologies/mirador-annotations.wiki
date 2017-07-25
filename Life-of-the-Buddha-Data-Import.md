@@ -45,12 +45,27 @@ Example: **http://localhost:5000/annotations/Panel_1_Chapter_1_Scene_1_2_Inscrip
 
 ---
 
-* **ReLoad** : importLotBReload.rake: example **heroku run rake importLotBReload:LoTB_annotations**
-This is basically the same as the initial load except that instead of creating the "canopy" of chapter and scene annotations as it runs, it looks up the annotation being reloaded and just updates it.
+* **ReLoad** : importLotBReload.rake: example **heroku run rake importLotBReload:LoTB_annotations[1,10]**
+This is basically the same as the initial load except that instead of creating the "canopy" of chapter and scene annotations as it runs, it looks up the annotation being reloaded and just updates it. This will reload chapters 1-10 if the correctly named files exist in the specified subdirectory.
 
 ---
 
 **Adding SVG to the Chapter and Scene Annotations**
+Rake task: **updateSvg.rake**  
+Example: **heroku run rake updateSVG:SVG_update** 
+
+This is basically an update function which adds the svg data to an existing chapter or scene annotation.  The assumption is that this annotation will already exist; probably having been created by the initial load_annotation rake task above.  
+The SVG data file is basically a bunch of SVG data strings, preceded with a Chapter and optionally Scene numbers.  There will normally be one file for each panel, so the panel is assumed from the filename.
+The input file needs to be prepared with these two steps:
+1) replace all double quotes with single quotes, using an editor.  The svg data becomes part of a larger string whole integrity is broken unless this is done.
+2) Replace the line preceding the svg data with an actual annotation_id string constructed from the preceding line.
+Example if the top line is 6,2 and this file is for Panel 1, then construct an annotation_id like this:
+**http://localhost:5000/annotations/Panel_1_Chapter_6_Scene_2**
+The url of course should come from the expected host url.
+
+When this rake task is run, it will update the Chapter or Scene annotation with either its initial SVG value (in the ['on']['selector'] element) or the new one read in.
+
+
 
 
 
