@@ -1,12 +1,12 @@
-**Redis Caching**
+ **Redis Caching**
 
 The AnnotationServer allows for caching the results of searching for all annotations on a given canvas, using Redis, which is an in-memory database
 
 This is currently a simple feature implemented as follow:  
 1 add REDIS to the server.  We currently implement our servers on Heroku, so it is a simple matter of provisioning the app with the Heroku Redis add-on.  
 2 add these as environment configuration variables:  
-     * USE_REDIS: (Y/N)    
-     * REDIS_URL  
+-      USE_REDIS: (Y/N)    
+-      REDIS_URL  
 
 ---
 
