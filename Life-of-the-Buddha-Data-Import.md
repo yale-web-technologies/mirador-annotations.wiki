@@ -14,6 +14,8 @@ http://localhost:5000/annotations/Panel_1_Chapter_1_Scene_1_2_Secondary/Tertiary
 and the ['on']['full'] element will look something like:
 {"@type"=>"oa:Annotation", "full"=>"http://localhost:5000/annotations/Panel_1_Chapter_1_Scene_1"}
 
+---
+
 Each of these loads is run in a Rails rake task in /lib/tasks:  
 **Text Annotations**
 * **Initial Load**: ImportLotB.rake: example: **heroku run rake importLotB:LoTB_annotations[11,11]**.
@@ -39,9 +41,16 @@ The other columns in each row each become an annotation with a layer type for th
 There may be several rows in the spreadsheet each having the same panel, chapter and scene. To handle this, a sequence number is added to the constructed annotation_id.
 Example: **http://localhost:5000/annotations/Panel_1_Chapter_1_Scene_1_2_Inscription_English** means that it is the second Inscription_English annotation for Panel 1, Chapter1, Scene 1
 
-**Note: there is no technical need for these semantic id's; they were used to help develop this process and can aid in subsequent troubleshooting.**
+**Note: there is no technical need for these semantic id unique portions; they were used to help develop this process and can aid in subsequent troubleshooting, but generally the unique portion of the annotation id is a generated guid**
 
+---
 
+* **ReLoad** : importLotBReload.rake: example **heroku run rake importLotBReload:LoTB_annotations**
+This is basically the same as the initial load except that instead of creating the "canopy" of chapter and scene annotations as it runs, it looks up the annotation being reloaded and just updates it.
+
+---
+
+**Adding SVG to the Chapter and Scene Annotations**
 
 
 
