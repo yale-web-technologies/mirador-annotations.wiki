@@ -18,7 +18,7 @@
     * iterate through each list
         * fetch all the annotations in this list
         * iterate through each annotation in list  
-            * read the annotation fetch its primary layer  
+            * read the annotation and fetch its primary layer  
             * add annotation and layer to response structure  
     * send response
 
