@@ -37,7 +37,7 @@ The other columns in each row each become an annotation with a layer type for th
     * Scene Working Notes  
 
 There may be several rows in the spreadsheet each having the same panel, chapter and scene. To handle this, a sequence number is added to the constructed annotation_id.
-Example: **http://localhost:5000/annotations/Panel_1_Chapter_1_Scene_1_2_Inscription_English** means that this is the second Inscription_English annotation for Panel 1, Chapter 1, Scene 2
+Example: **http://localhost:5000/annotations/Panel_1_Chapter_1_Scene_1_2_Inscription_English** means that it is the second Inscription_English annotation for Panel 1, Chapter1, Scene 1
 
 **Note: there is no technical need for these semantic id's; they were used to help develop this process and can aid in subsequent troubleshooting.**
 
