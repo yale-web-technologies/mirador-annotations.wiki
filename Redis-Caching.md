@@ -20,7 +20,7 @@ To set the Redis key for a canvas, access the server via route: **http://{server
 
 This request is routed to **annotations#setRedisKeys**, which will store the results of the call to **#getAnnotationsForCanvasViaList** into a Redis record with the canvas_id as part of the key name.  
 
-Currently the USE_REDIS key must be set to "N" before calling this method, then reset to "Y" after it is completed.
+Currently the USE_REDIS configuration variable must be set to "N" before calling this method, then reset to "Y" after it is completed.
 
 The Redis caching is useful when there are canvases with a lot of annotations.  It was implemented because for one of the projects, each (large) canvas had so many annotations that the response could take up to 30 seconds without using Redis.
 
