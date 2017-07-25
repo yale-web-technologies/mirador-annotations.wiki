@@ -7,7 +7,7 @@ We initially populated the annotations, lists and layers from this project using
 
 It's useful to think of the Life Of The Buddha annotations as belonging to two types:
 1) the "shape" annotations, drawn from the svg data, which act as a "canopy" of chapters and scenes against the backdrop of the canvas (which is the panel image).
-These chapter and scene annotations (scenes are subsections inside of chapters) act as targets (i.e. the ['on']['full'] annotation element contatins the annotationId) for the text annotations loaded from the spreadsheets.
+These chapter and scene annotations (scenes are subsections inside of chapters) act as targets (i.e. the ['on']['full'] annotation element contains the annotationId) for the text annotations loaded from the spreadsheets.
 
 2) the text annotations imported in from the spreadsheet. The annotation_id will look something like: 
 http://localhost:5000/annotations/Panel_1_Chapter_1_Scene_1_2_Secondary/Tertiary Canonical Source
@@ -54,7 +54,7 @@ This is basically the same as the initial load except that instead of creating t
 Rake task: **updateSvg.rake**  
 Example: **heroku run rake updateSVG:SVG_update** 
 
-This is basically an update function which adds the svg data to an existing chapter or scene annotation.  The assumption is that this annotation will already exist; probably having been created by the initial load_annotation rake task above.  
+This is basically an update function which adds the svg data to an existing chapter or scene annotation.  The assumption is that this annotation will already exist; probably having been created by the initial load_annotation rake task above.  In that case, the annotation would have no SVG data yet.
 The SVG data file is basically a bunch of SVG data strings, preceded with a Chapter and optionally Scene numbers.  There will normally be one file for each panel, so the panel is assumed from the filename.
 The input file needs to be prepared with these two steps:
 1) replace all double quotes with single quotes, using an editor.  The svg data becomes part of a larger string whole integrity is broken unless this is done.
@@ -62,6 +62,7 @@ The input file needs to be prepared with these two steps:
 Example if the top line is 6,2 and this file is for Panel 1, then construct an annotation_id like this:
 **http://localhost:5000/annotations/Panel_1_Chapter_6_Scene_2**
 The url of course should come from the expected host url.
+Paste this annotation_id in front of the svg stanza and add a comma, then remove the top line for each one.
 
 When this rake task is run, it will update the Chapter or Scene annotation with either its initial SVG value (in the ['on']['selector'] element) or the new one read in.
 
