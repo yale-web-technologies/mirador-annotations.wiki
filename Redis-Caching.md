@@ -5,13 +5,14 @@ The AnnotationServer allows for caching the results of searching for all annotat
 This is currently a simple feature implemented as follow:  
 1 add REDIS to the server.  We currently implement our servers on Heroku, so it is a simple matter of provisioning the app with the Heroku Redis add-on.  
 2 add these as environment configuration variables:  
-    * USE_REDIS:	(Y/N)    
-    * REDIS_URL  
+     * USE_REDIS: (Y/N)    
+     * REDIS_URL  
 
 ---
 
 The main retrieval method used in the annotations controller is **#getAnnotationsForCanvasViaList**  
-If USE_REDIS is set to "Y" it will attempt to find the key with the name matching the canvas in the Redis database, and use its value instead of re-fetching, composing  and serializing the JSON response.
+
+If USE_REDIS is set to "Y" it will attempt to find the key with the name matching the canvas in the Redis database, and use its value instead of re-fetching, composing  and serializing the JSON response.  This results in much faster response time.
 
 ---
 
