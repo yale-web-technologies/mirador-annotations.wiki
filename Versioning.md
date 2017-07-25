@@ -16,6 +16,6 @@ The **type** specifies whether this record is an annotation, list or layer.
 
 The **content** contains all (or most) of the real content of the versioned record.  
 
-The "version" specifies which version of the record this is.  
+The **version** specifies which version of the record this is.  
 
 This feature has occasionally come in handy when the user inadvertently updates or deletes a record. 
