@@ -20,21 +20,21 @@ Each of these loads is run in a Rails rake task in /lib/tasks:
 In this example the rake task would expect there to be a file in the **/importData/LOTB_Spreadsheet_ReLoad_7-2017** directory called **'lotb_ch11.csv'**
 The .csv files come from directly downloading from the spreadsheet from within the spreadsheet plug-in's file menu:  Download as: comma-separated value.
 Then rename and move the transferred file to the /importData/ subdirectory.  The rake task can be easily modified to look for the files in any directory.
-This task not only creates the text annotations, but will also create the chapter and scene annotations (with no svg data) by using the data in the first three columns:
+This task not only creates the text annotations, but will also create the chapter and scene annotations (with no svg data) by using the data in the first three columns:  
     * Panel  
     * Chapter  
     * Scenes  
 
-The other columns in each row each become an annotation with a layer type for that column:
-    * Sun of Faith - Tibetan
-    * Sun of Faith - English
-    * Inscription - Tibetan
-    * Inscription - English
-    * Manual - Tibetan
-    * Manual - English
-    * Main Canonical Source
-    * Secondary/Tertiary Source(s)
-    * Scene Working Notes
+The other columns in each row each become an annotation with a layer type for that column:  
+    * Sun of Faith - Tibetan  
+    * Sun of Faith - English  
+    * Inscription - Tibetan  
+    * Inscription - English  
+    * Manual - Tibetan  
+    * Manual - English  
+    * Main Canonical Source  
+    * Secondary/Tertiary Source(s)  
+    * Scene Working Notes  
 
 There may be several rows in the spreadsheet each having the same panel, chapter and scene. To handle this, a sequence number is added to the constructed annotation_id.
 Example: **http://localhost:5000/annotations/Panel_1_Chapter_1_Scene_1_2_Inscription_English** means that this is the second Inscription_English annotation for Panel 1, Chapter 1, Scene 2
