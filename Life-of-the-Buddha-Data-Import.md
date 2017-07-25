@@ -14,7 +14,7 @@ http://localhost:5000/annotations/Panel_1_Chapter_1_Scene_1_2_Secondary/Tertiary
 and the ['on']['full'] element will look something like:
 {"@type"=>"oa:Annotation", "full"=>"http://localhost:5000/annotations/Panel_1_Chapter_1_Scene_1"}
 
-Each of these loads is run in a Rails rake task in /lib/tasks:
+Each of these loads is run in a Rails rake task in /lib/tasks:  
 **Text Annotations**
 * **Initial Load**: ImportLotB.rake: example: **heroku run rake importLotB:LoTB_annotations[11,11]**.
 In this example the rake task would expect there to be a file in the **/importData/LOTB_Spreadsheet_ReLoad_7-2017** directory called **'lotb_ch11.csv'**
