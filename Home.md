@@ -58,7 +58,7 @@ The IIIF API is central to these functions, ensuring that:
 - Update:		again, the update method expects to receive a valid IIIF annotation, and will update and store it, as well as returning the updated IIIF-compliant representation.  
 
 ---
-The concept of using layers and lists to fulfill some of the requirements:
+The concept of using **layers** and **lists** to fulfill some of the requirements:
 This allows for annotations to be assigned to both a canvas and a project-specific layer, which can be used, for example to say that an annotation belongs to the 
 "transcript" layer, or "translation" or "commentary" or any other qualities that provide for a useful grouping to generate an annotation window in Mirador.
 
