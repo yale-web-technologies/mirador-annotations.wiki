@@ -3,6 +3,6 @@ When milestone backups are needed, we can do a manual backup from the pg: comman
 - heroku pg:backups capture 
 - heroku pg:backups download 
     - creates latest.dump in local (project root) directory 
-- [heroku:backups will provide a list of existing backups]
+- [heroku pg:backups will provide a list of existing backups]
 - rename latest.dump in project root (with some project identifier included) and copy this to new box folder: 
     - https://yale.app.box.com/files/0/f/29123933004/Life_of_the_Buddha
