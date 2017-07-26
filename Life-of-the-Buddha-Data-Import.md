@@ -46,7 +46,32 @@ Example: **http://localhost:5000/annotations/Panel_1_Chapter_1_Scene_1_2_Inscrip
 ---
 
 * **ReLoad** : importLotBReload.rake: example **heroku run rake importLotBReload:LoTB_annotations[1,10]**
-This is basically the same as the initial load except that instead of creating the "canopy" of chapter and scene annotations as it runs, it looks up the annotation being reloaded and just updates it. This will reload chapters 1-10 if the correctly named files exist in the specified subdirectory.
+This will reload chapters 1-10 if the correctly named files exist in the specified subdirectory.
+This is basically the same as the initial load except that instead of creating the "canopy" of chapter and scene annotations as it runs, it just writes the  annotations being reloaded only.
+Before this is run, the existing records in the annotations and list_annotations_maps tables for the chapter(s) being re-loaded in the annotations and list_annotations_maps must be deleted.   
+
+---
+
+Here is the recommended procedure for reloading annotations, including backing up the database first:  
+
+1) backup the database (see wiki page **Backups**)  
+2) Download each chapter to be loaded from the LOTB google docs spreadsheet, save as csv, move and rename as per above in initial load
+3) in the database run these two delete queries:  
+
+	   **Delete from list_annotations_maps first!**  
+	delete from list_annotations_maps  
+	where annotation_id in(select annotation_id from annotations  
+	where annotation_id like '%Chapter_XX%'  
+	and "on" not like '%oa:Svg%')  
+
+	delete from annotations  
+	where annotation_id ike '%Chapter_XX%'  
+	and "on" not like '%oa:Svg%'  
+
+4) run the rake task:  
+	- heroku run rake importLotBReload:LoTB_annotations[XX,XX]  
+5) to see how it looks from Mirador, go into the heroku instance /SETTINGS config variables and set "USE_REDIS" = "N"  
+6) when it looks good, re-run setRedisKey (see wiki page Redis Caching), and turn "USE_REDIS' back on so that is refreshed with the new data
 
 ---
 
