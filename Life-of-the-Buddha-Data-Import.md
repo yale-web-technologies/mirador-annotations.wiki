@@ -48,7 +48,7 @@ Example: **http://localhost:5000/annotations/Panel_1_Chapter_1_Scene_1_2_Inscrip
 * **ReLoad** : importLotBReload.rake: example **heroku run rake importLotBReload:LoTB_annotations[1,10]**
 This will reload chapters 1-10 if the correctly named files exist in the specified subdirectory.
 This is basically the same as the initial load except that instead of creating the "canopy" of chapter and scene annotations as it runs, it just writes the  annotations being reloaded only.
-Before this is run, the existing records in the annotations and list_annotations_maps tables for the chapter(s) being re-loaded in the annotations and list_annotations_maps must be deleted.   
+Before this is run, the existing records in the annotations and list_annotations_maps tables for the chapter(s) being re-loaded must be deleted.   
 
 ---
 
