@@ -59,6 +59,8 @@ Here is the recommended procedure for reloading annotations, including backing u
 3) in the database run these two delete queries:  
 
 	   **Delete from list_annotations_maps first!**  
+      **be careful with Chapters 2 & 3, the query below will delete for all chapters 20-39 as well!**  
+
 	delete from list_annotations_maps  
 	where annotation_id in(select annotation_id from annotations  
 	where annotation_id like '%Chapter_XX%'  
