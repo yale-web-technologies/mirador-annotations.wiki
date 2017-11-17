@@ -18,8 +18,8 @@ GET /layers?group_id=${group_id}
 Response:
 ```
 [
-  { "@id": "${layer_id}", "
-
+  { "@id": "${layer_id}", "label": "${label}" },
+  ...
 ]
 ```
 
