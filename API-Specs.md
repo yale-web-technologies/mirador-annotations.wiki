@@ -17,7 +17,14 @@ GET /layers?group_id=${group_id}
 ```
 Response:
 ```
+[
+  { "@id": "${layer_id}", "
 
+]
+```
+
+Consequence:
+```
 ```
 
 ## Create annotation
