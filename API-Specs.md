@@ -1,10 +1,26 @@
-# Server
+# Overview
 
-URL prefix: `http://annotations.its.yale.edu`
+A URL prefix is used for building object IDs. It is explicitly set as the environment variable `IIIF_HOST_URL`.
+For example, `http://annotations.ten-thousand-rooms.yale.edu`.
 
-# Create
+## Document Conventions
 
-## Create an annotation
+We will follow the Bash parameter substitution syntax. For example, it a command example contains `${my_file}`, it means that whole string is to be replaced with an actual value, say, a file name.
+
+# Endpoints
+
+## Get layers
+Request:
+```
+GET /layers
+GET /layers?group_id=${group_id}
+```
+Response:
+```
+
+```
+
+## Create annotation
 
 Request:
 ```
